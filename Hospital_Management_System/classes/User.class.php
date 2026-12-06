@@ -2,8 +2,9 @@
 
 class User{
 	public static function loggedIn(){
-		if(isset($_COOKIE['emr-user']) && $_COOKIE['emr-user'] != ""){
-			return true; 
+		if(isset($_COOKIE['emr-user']) && is_string($_COOKIE['emr-user']) && $_COOKIE['emr-user'] != ""){
+			$query = Db::fetch("users", "token", "token = ? ", $_COOKIE['emr-user'], "", "", "");
+			return Db::count($query) > 0; 
 		}
 		return false; 
 	}
